@@ -1,0 +1,106 @@
+table fact_patient_visits
+	lineageTag: b17f290c-f3c1-445e-be0b-737f3725fe2b
+
+	column VisitID
+		dataType: string
+		lineageTag: e8c16025-3322-4b14-8b05-832081f9be30
+		summarizeBy: none
+		sourceColumn: VisitID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientID
+		dataType: string
+		lineageTag: e1c0f336-0927-4a66-897a-31dadb91cbd8
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProviderID
+		dataType: string
+		lineageTag: 28a705b0-81b8-4905-81cc-83b78ac33dbf
+		summarizeBy: none
+		sourceColumn: ProviderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		lineageTag: 83ceb877-6ed3-4e59-a519-02860b84a789
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcedureID
+		dataType: string
+		lineageTag: 537ffdee-9208-4004-87af-84e3e154e58d
+		summarizeBy: none
+		sourceColumn: ProcedureID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ad37edcf-144d-4119-9817-e88cc51e2314
+		summarizeBy: none
+		sourceColumn: VisitDate
+
+		variation Variation
+			isDefault
+			relationship: 185a648a-3142-44fa-b23c-c5579dd08945
+			defaultHierarchy: LocalDateTable_a6a6f624-6ccd-4095-b73a-e1c1c73fc394.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ChargAmount
+		dataType: int64
+		formatString: 0
+		lineageTag: 4618f37e-c2dd-4375-a012-613b40dedfec
+		summarizeBy: sum
+		sourceColumn: ChargAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidAmount
+		dataType: int64
+		formatString: 0
+		lineageTag: 56628060-6d32-4e51-851d-e1b32b854e36
+		summarizeBy: sum
+		sourceColumn: PaidAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceType
+		dataType: string
+		lineageTag: 97095898-d22e-40ed-87c8-3c9034bb8d1d
+		summarizeBy: none
+		sourceColumn: InsuranceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientSatisfactionScore
+		dataType: int64
+		formatString: 0
+		lineageTag: c4f7fbd6-b283-4b79-8c0f-be54be7be9b4
+		summarizeBy: sum
+		sourceColumn: PatientSatisfactionScore
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_patient_visits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Repos\Healthcare_Analytics_Demo\fact_patient_visits.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"VisitID", type text}, {"PatientID", type text}, {"ProviderID", type text}, {"DepartmentID", type text}, {"ProcedureID", type text}, {"VisitDate", type date}, {"ChargAmount", Int64.Type}, {"PaidAmount", Int64.Type}, {"InsuranceType", type text}, {"PatientSatisfactionScore", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

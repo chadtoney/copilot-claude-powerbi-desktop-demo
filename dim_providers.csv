@@ -1,0 +1,16 @@
+ProviderID,ProviderName,Specialty,LicenseNumber,DepartmentID
+PRV001,Dr. John Anderson,Cardiology,MD12345,D001
+PRV002,Dr. michael brown,Emergency Medicine,MD23456,D002
+PRV003,Dr. Sarah Wilson,Orthopedics,MD34567,D003
+PRV004,Dr. Robert Davis,Neurology,MD45678,D004
+PRV005,Dr. Jennifer Miller,Family Medicine,MD56789,D005
+PRV006,Dr. David Thompson,Cardiology,MD67890,D001
+PRV007,Dr. MELISSA ANDERSON,Emergency Medicine,MD78901,D002
+PRV008,Dr. James Thompson,Orthopedics,,D003
+PRV009,Dr. Lisa Taylor,Neurology,MD90123,D004
+PRV010,Dr. Michael Johnson,Family Medicine,MD01234,D005
+PRV011,Dr. Amanda White,Cardiology,MD11223,D001
+PRV012,Dr. Christopher Martin,Emergency Medicine,MD22334,D002
+PRV013,nurse practitioner susan lee,Family Medicine,NP33445,D005
+PRV014,Dr. Kevin Harris,Orthopedics,MD44556,D003
+PRV015,Dr. Nicole Jackson,Neurology,MD55667,D004

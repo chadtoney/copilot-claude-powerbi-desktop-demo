@@ -1,0 +1,16 @@
+DepartmentID,DepartmentName,Floor,Manager
+D001,Cardiology,3,Dr. John Anderson
+D002,Emergency,1,Dr. Sarah Wilson
+D003,Orthopedics,2,Dr. Robert Davis
+D004,Neurology,4,Dr. Jennifer Miller
+D005,Family Medicine,1,Dr. David Thompson
+D006,neurology,4,MELISSA ANDERSON
+D007,ICU,5,Dr. James Thompson
+D008,Surgery,3,Dr. Lisa Taylor
+D009,Pediatrics,2,Dr. Michael Johnson
+D010,Radiology,1,Dr. Amanda White
+D011,Oncology,4,Dr. Christopher Martin
+D012,Psychiatry,3,Dr. Kevin Harris
+D013,Family Medicine,,Dr. Nicole Jackson
+D014,Dermatology,2,Dr. Ryan Miller
+D015,Anesthesiology,3,Dr. Jessica Brown

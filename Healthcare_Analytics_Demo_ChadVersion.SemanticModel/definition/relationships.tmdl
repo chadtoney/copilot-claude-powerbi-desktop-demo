@@ -1,0 +1,10 @@
+relationship 82f703ed-3273-43e1-87d8-cc9f5ad5d641
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.FullDate
+	toColumn: LocalDateTable_be5fa5ca-5793-47e2-ad79-058eec7d5168.Date
+
+relationship 185a648a-3142-44fa-b23c-c5579dd08945
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_patient_visits.VisitDate
+	toColumn: LocalDateTable_a6a6f624-6ccd-4095-b73a-e1c1c73fc394.Date
+
