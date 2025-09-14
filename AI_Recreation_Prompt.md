@@ -4,10 +4,10 @@
 Create a complete Power BI healthcare analytics demo workspace for healthcare organizations. The demo should showcase data quality issues, Power Query transformations, star schema modeling, and healthcare analytics visualizations.
 
 ## **Required File Structure**
-Create the following files in C:\Repos\Healthcare_Analytics_Demo\:
+Create the following files in C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\:
 
 `
-Healthcare_Analytics_Demo/
+Copilot-Claude-PowerBI-Desktop-Demo/
 ├── dim_patients.csv
 ├── dim_providers.csv
 ├── dim_departments.csv
@@ -90,7 +90,7 @@ Columns: VisitID, PatientID, ProviderID, DepartmentID, ProcedureID, VisitDate, C
 
 **✅ CORRECT Structure (Working):**
 ```
-Healthcare_Analytics_Demo/
+Copilot-Claude-PowerBI-Desktop-Demo/
 ├── Healthcare_Analytics_Demo.pbip (SINGLE FILE, not folder)
 ├── Healthcare_Analytics_Demo.Report/ (SEPARATE FOLDER)
 │   ├── .platform
@@ -138,7 +138,7 @@ Healthcare_Analytics_Demo.pbip/ (folder containing everything) ← WRONG!
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Report",
-    "displayName": "Healthcare_Analytics_Demo"
+    "displayName": "Copilot-Claude-PowerBI-Desktop-Demo"
   },
   "config": {
     "version": "2.0",
@@ -168,7 +168,7 @@ Healthcare_Analytics_Demo.pbip/ (folder containing everything) ← WRONG!
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "SemanticModel",
-    "displayName": "Healthcare_Analytics_Demo"
+    "displayName": "Copilot-Claude-PowerBI-Desktop-Demo"
   },
   "config": {
     "version": "2.0",
@@ -208,7 +208,7 @@ model Model
 
 #### **Data Source Paths:**
 - Use RELATIVE paths for CSV files: `"dim_patients.csv"` 
-- NOT absolute paths: `"C:\Repos\Healthcare_Analytics_Demo\dim_patients.csv"`
+- NOT absolute paths: `"C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\dim_patients.csv"`
 - Power BI will resolve relative paths from the project directory
 
 **Example Partition Source:**
@@ -237,7 +237,7 @@ JSON format with:
 Must include:
 
 **Tables with Power Query M scripts:**
-- All 6 CSV tables with absolute file path references to C:\Repos\Healthcare_Analytics_Demo\
+- All 6 CSV tables with absolute file path references to C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\
 - Data transformations embedded in M scripts:
   - Text.Proper() for name standardization
   - Phone number formatting to (XXX) XXX-XXXX

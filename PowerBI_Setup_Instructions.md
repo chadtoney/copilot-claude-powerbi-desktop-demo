@@ -12,7 +12,7 @@ Your Power BI project is ready! Simply open:
 ## **⚡ Quick Setup (Recommended)**
 
 ### **Option 1: Direct Open**
-1. **Navigate to**: C:\Repos\Healthcare_Analytics_Demo\
+1. **Navigate to**: C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\
 2. **Double-click**: Healthcare_Analytics_Demo.pbip\Healthcare_Analytics_Demo.pbip
 3. **Power BI Desktop** will open with the complete healthcare analytics solution
 4. **Data will load automatically** with all transformations applied
@@ -98,7 +98,7 @@ After setup, you should see:
 ## **📁 File Structure Overview**
 
 `
-C:\Repos\Healthcare_Analytics_Demo\
+C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\
 ├── 📄 dim_patients.csv (15 patient records)
 ├── 📄 dim_providers.csv (15 healthcare providers)  
 ├── 📄 dim_departments.csv (15 hospital departments)
@@ -107,7 +107,7 @@ C:\Repos\Healthcare_Analytics_Demo\
 ├── 📄 fact_patient_visits.csv (25 visit records)
 ├── 📂 Healthcare_Analytics_Demo.pbip/
 │   ├── 📄 Healthcare_Analytics_Demo.pbip (main project file)
-│   └── 📂 Healthcare_Analytics_Demo.SemanticModel/
+│   └── 📂 Copilot-Claude-PowerBI-Desktop-Demo.SemanticModel/
 │       └── 📄 model.tmdl (data model & transformations)
 ├── 📄 PowerBI_Setup_Instructions.md (this file)
 └── 📄 Power_BI_Demo_Instructions.md (demo guidance)
@@ -119,7 +119,7 @@ C:\Repos\Healthcare_Analytics_Demo\
 
 ### **File Path Issues:**
 - **Problem**: "File not found" errors
-- **Solution**: Ensure all CSV files are in C:\Repos\Healthcare_Analytics_Demo\
+- **Solution**: Ensure all CSV files are in C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\
 - **Alternative**: Update file paths in Power Query to match your directory
 
 ### **Data Load Errors:**
