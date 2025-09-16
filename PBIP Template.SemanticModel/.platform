@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "SemanticModel",
-    "displayName": "Healthcare_Analytics_Demo_ChadVersion"
+    "displayName": "PBIP Template"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "357220c2-d53e-4b08-b07d-c8a206f295f4"
+    "logicalId": "893951d7-e0c1-45c4-9cea-39d63ce8e4de"
   }
 }

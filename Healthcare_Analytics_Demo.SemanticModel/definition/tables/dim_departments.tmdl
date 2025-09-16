@@ -1,0 +1,50 @@
+table dim_departments
+	lineageTag: q7r8s9t0-u1v2-3456-qr78-st9012345678
+
+	column DepartmentID
+		dataType: string
+		lineageTag: r8s9t0u1-v2w3-4567-rs89-tu0123456789
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentName
+		dataType: string
+		lineageTag: s9t0u1v2-w3x4-5678-st90-uv1234567890
+		summarizeBy: none
+		sourceColumn: DepartmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Floor
+		dataType: int64
+		formatString: 0
+		lineageTag: t0u1v2w3-x4y5-6789-tu01-vw2345678901
+		summarizeBy: none
+		sourceColumn: Floor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager
+		dataType: string
+		lineageTag: u1v2w3x4-y5z6-7890-uv12-wx3456789012
+		summarizeBy: none
+		sourceColumn: Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_departments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\dim_departments.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DepartmentID", type text}, {"DepartmentName", type text}, {"Floor", Int64.Type}, {"Manager", type text}}),
+				    #"Proper Case Department" = Table.TransformColumns(#"Changed Type",{{"DepartmentName", Text.Proper, type text}}),
+				    #"Proper Case Manager" = Table.TransformColumns(#"Proper Case Department",{{"Manager", Text.Proper, type text}})
+				in
+				    #"Proper Case Manager"
+
+		annotation PBI_ResultType = Table
+

@@ -1,0 +1,20 @@
+relationship AutoDetected_09c15b64-18f1-4c41-9b7d-36e27c7c4b5a
+	fromColumn: fact_patient_visits.VisitDate
+	toColumn: dim_date.FullDate
+
+relationship AutoDetected_19d26c75-29g2-5d52-ac8e-47f38d8d5c6b
+	fromColumn: fact_patient_visits.PatientID
+	toColumn: dim_patients.PatientID
+
+relationship AutoDetected_2ae37d86-3ah3-6e63-bd9f-58g49e9e6d7c
+	fromColumn: fact_patient_visits.ProviderID
+	toColumn: dim_providers.ProviderID
+
+relationship AutoDetected_3bf48e97-4bi4-7f74-ce0g-69h50f0f7e8d
+	fromColumn: fact_patient_visits.DepartmentID
+	toColumn: dim_departments.DepartmentID
+
+relationship AutoDetected_4cg59fa8-5cj5-8g85-df1h-70i61g1g8f9e
+	fromColumn: fact_patient_visits.ProcedureID
+	toColumn: dim_procedures.ProcedureID
+

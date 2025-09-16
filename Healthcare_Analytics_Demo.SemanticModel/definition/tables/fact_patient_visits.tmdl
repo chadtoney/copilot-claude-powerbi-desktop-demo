@@ -1,0 +1,119 @@
+table fact_patient_visits
+	lineageTag: b17f290c-f3c1-445e-be0b-737f3725fe2b
+
+	column VisitID
+		dataType: string
+		lineageTag: e8c16025-3322-4b14-8b05-832081f9be30
+		summarizeBy: none
+		sourceColumn: VisitID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientID
+		dataType: string
+		lineageTag: g3f4e5d6-c7b8-9012-de34-fg5678901234
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProviderID
+		dataType: string
+		lineageTag: h4g5f6e7-d8c9-0123-ef45-gh6789012345
+		summarizeBy: none
+		sourceColumn: ProviderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		lineageTag: i5h6g7f8-e9d0-1234-fg56-hi7890123456
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcedureID
+		dataType: string
+		lineageTag: j6i7h8g9-f0e1-2345-gh67-ij8901234567
+		summarizeBy: none
+		sourceColumn: ProcedureID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ad37edcf-144d-4119-9817-e88cc51e2314
+		summarizeBy: none
+		sourceColumn: VisitDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ChargAmount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: k7j8i9h0-g1f2-3456-hi78-jk9012345678
+		summarizeBy: sum
+		sourceColumn: ChargAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidAmount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: l8k9j0i1-h2g3-4567-ij89-kl0123456789
+		summarizeBy: sum
+		sourceColumn: PaidAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceType
+		dataType: string
+		lineageTag: m9l0k1j2-i3h4-5678-jk90-lm1234567890
+		summarizeBy: none
+		sourceColumn: InsuranceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientSatisfactionScore
+		dataType: int64
+		formatString: 0
+		lineageTag: n0m1l2k3-j4i5-6789-kl01-mn2345678901
+		summarizeBy: average
+		sourceColumn: PatientSatisfactionScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outstanding_Balance
+		dataType: string
+		lineageTag: o1n2m3l4-k5j6-7890-lm12-no3456789012
+		summarizeBy: none
+		sourceColumn: Outstanding_Balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Status
+		dataType: string
+		lineageTag: p2o3n4m5-l6k7-8901-mn23-op4567890123
+		summarizeBy: none
+		sourceColumn: Payment_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_patient_visits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\fact_patient_visits.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"VisitID", type text}, {"PatientID", type text}, {"ProviderID", type text}, {"DepartmentID", type text}, {"ProcedureID", type text}, {"VisitDate", type date}, {"ChargAmount", type number}, {"PaidAmount", type number}, {"InsuranceType", type text}, {"PatientSatisfactionScore", Int64.Type}}),
+				    #"Added Outstanding Balance" = Table.AddColumn(#"Changed Type", "Outstanding_Balance", each if [PaidAmount] = null then [ChargAmount] else [ChargAmount] - [PaidAmount]),
+				    #"Added Payment Status" = Table.AddColumn(#"Added Outstanding Balance", "Payment_Status", each if [PaidAmount] = null then "Unpaid" else if [Outstanding_Balance] = 0 then "Paid" else "Partial")
+				in
+				    #"Added Payment Status"
+
+		annotation PBI_ResultType = Table
+

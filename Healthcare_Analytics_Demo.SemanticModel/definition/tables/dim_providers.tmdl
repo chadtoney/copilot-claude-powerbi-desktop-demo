@@ -1,0 +1,65 @@
+table dim_providers
+	lineageTag: j0k1l2m3-n4o5-6789-jk01-lm2345678901
+
+	column ProviderID
+		dataType: string
+		lineageTag: k1l2m3n4-o5p6-7890-kl12-mn3456789012
+		summarizeBy: none
+		sourceColumn: ProviderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProviderName
+		dataType: string
+		lineageTag: l2m3n4o5-p6q7-8901-lm23-no4567890123
+		summarizeBy: none
+		sourceColumn: ProviderName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specialty
+		dataType: string
+		lineageTag: m3n4o5p6-q7r8-9012-mn34-op5678901234
+		summarizeBy: none
+		sourceColumn: Specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column LicenseNumber
+		dataType: string
+		lineageTag: n4o5p6q7-r8s9-0123-no45-pq6789012345
+		summarizeBy: none
+		sourceColumn: LicenseNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		lineageTag: o5p6q7r8-s9t0-1234-op56-qr7890123456
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Missing_License
+		dataType: string
+		lineageTag: p6q7r8s9-t0u1-2345-pq67-rs8901234567
+		summarizeBy: none
+		sourceColumn: Missing_License
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_providers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\dim_providers.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProviderID", type text}, {"ProviderName", type text}, {"Specialty", type text}, {"LicenseNumber", type text}, {"DepartmentID", type text}}),
+				    #"Proper Case Names" = Table.TransformColumns(#"Changed Type",{{"ProviderName", Text.Proper, type text}}),
+				    #"Added Missing License Flag" = Table.AddColumn(#"Proper Case Names", "Missing_License", each if [LicenseNumber] = null or [LicenseNumber] = "" then "YES" else "NO")
+				in
+				    #"Added Missing License Flag"
+
+		annotation PBI_ResultType = Table
+

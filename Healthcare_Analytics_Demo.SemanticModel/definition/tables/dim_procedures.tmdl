@@ -1,0 +1,49 @@
+table dim_procedures
+	lineageTag: v2w3x4y5-z6a7-8901-vw23-xy4567890123
+
+	column ProcedureID
+		dataType: string
+		lineageTag: w3x4y5z6-a7b8-9012-wx34-yz5678901234
+		summarizeBy: none
+		sourceColumn: ProcedureID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcedureName
+		dataType: string
+		lineageTag: x4y5z6a7-b8c9-0123-xy45-za6789012345
+		summarizeBy: none
+		sourceColumn: ProcedureName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcedureCode
+		dataType: string
+		lineageTag: y5z6a7b8-c9d0-1234-yz56-ab7890123456
+		summarizeBy: none
+		sourceColumn: ProcedureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: z6a7b8c9-d0e1-2345-za67-bc8901234567
+		summarizeBy: none
+		sourceColumn: BaseCost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_procedures = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\dim_procedures.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProcedureID", type text}, {"ProcedureName", type text}, {"ProcedureCode", type text}, {"BaseCost", type number}}),
+				    #"Proper Case Procedures" = Table.TransformColumns(#"Changed Type",{{"ProcedureName", Text.Proper, type text}})
+				in
+				    #"Proper Case Procedures"
+
+		annotation PBI_ResultType = Table
+

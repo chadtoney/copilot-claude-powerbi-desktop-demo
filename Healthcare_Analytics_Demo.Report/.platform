@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Report",
-    "displayName": "Healthcare_Analytics_Demo"
+    "displayName": "Healthcare Analytics Demo"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "00000000-0000-0000-0000-000000000001"
+    "logicalId": "6c95f41f-cbff-4e32-b17f-5df21f4ed195"
   }
 }

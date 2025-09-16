@@ -2,10 +2,9 @@ table dim_date
 	lineageTag: 3c7f645c-e63d-4731-8364-61abbe09e84c
 
 	column DateKey
-		dataType: int64
-		formatString: 0
-		lineageTag: 327e6b2d-0044-4156-9a90-58377d894e48
-		summarizeBy: count
+		dataType: string
+		lineageTag: a1b2c3d4-e5f6-7890-ab12-cd3456789012
+		summarizeBy: none
 		sourceColumn: DateKey
 
 		annotation SummarizationSetBy = Automatic
@@ -17,11 +16,6 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: FullDate
 
-		variation Variation
-			isDefault
-			relationship: 82f703ed-3273-43e1-87d8-cc9f5ad5d641
-			defaultHierarchy: LocalDateTable_be5fa5ca-5793-47e2-ad79-058eec7d5168.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -29,8 +23,8 @@ table dim_date
 	column Year
 		dataType: int64
 		formatString: 0
-		lineageTag: 5ab0e177-e480-424e-9916-b86d7bde0bd3
-		summarizeBy: sum
+		lineageTag: b2c3d4e5-f6g7-8901-bc23-de4567890123
+		summarizeBy: none
 		sourceColumn: Year
 
 		annotation SummarizationSetBy = Automatic
@@ -38,15 +32,15 @@ table dim_date
 	column Month
 		dataType: int64
 		formatString: 0
-		lineageTag: a9f9b5b9-35c6-415d-86ec-1d79eb0057a3
-		summarizeBy: sum
+		lineageTag: c3d4e5f6-g7h8-9012-cd34-ef5678901234
+		summarizeBy: none
 		sourceColumn: Month
 
 		annotation SummarizationSetBy = Automatic
 
 	column MonthName
 		dataType: string
-		lineageTag: 0df9b08a-044a-4a4b-8702-28c78bdb95aa
+		lineageTag: d4e5f6g7-h8i9-0123-de45-fg6789012345
 		summarizeBy: none
 		sourceColumn: MonthName
 
@@ -54,7 +48,7 @@ table dim_date
 
 	column Quarter
 		dataType: string
-		lineageTag: 05321edd-7e5f-4928-8089-bb547dcd300c
+		lineageTag: e5f6g7h8-i9j0-1234-ef56-gh7890123456
 		summarizeBy: none
 		sourceColumn: Quarter
 
@@ -63,15 +57,15 @@ table dim_date
 	column DayOfWeek
 		dataType: int64
 		formatString: 0
-		lineageTag: 5f85af8c-7a9e-48f4-96ea-98dda7e463d4
-		summarizeBy: sum
+		lineageTag: f6g7h8i9-j0k1-2345-fg67-hi8901234567
+		summarizeBy: none
 		sourceColumn: DayOfWeek
 
 		annotation SummarizationSetBy = Automatic
 
 	column DayName
 		dataType: string
-		lineageTag: 99f8f6fb-b2a9-40e1-a60a-6850682b75bf
+		lineageTag: g7h8i9j0-k1l2-3456-gh78-ij9012345678
 		summarizeBy: none
 		sourceColumn: DayName
 
@@ -81,11 +75,11 @@ table dim_date
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Repos\Healthcare_Analytics_Demo\dim_date.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Repos\Copilot-Claude-PowerBI-Desktop-Demo\dim_date.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateKey", Int64.Type}, {"FullDate", type date}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"MonthName", type text}, {"Quarter", type text}, {"DayOfWeek", Int64.Type}, {"DayName", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateKey", type text}, {"FullDate", type date}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"MonthName", type text}, {"Quarter", type text}, {"DayOfWeek", Int64.Type}, {"DayName", type text}})
 				in
 				    #"Changed Type"
 
-	annotation PBI_ResultType = Table
+		annotation PBI_ResultType = Table
 

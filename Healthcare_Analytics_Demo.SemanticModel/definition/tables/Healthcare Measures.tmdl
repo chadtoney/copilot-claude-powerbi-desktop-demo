@@ -1,0 +1,60 @@
+table 'Healthcare Measures'
+	isHidden
+	lineageTag: aa1bb2cc-dd3e-4ff5-gg66-hh7788ii99jj
+
+	measure 'Total Revenue' = SUM(fact_patient_visits[ChargAmount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6e14d57f-ed59-4551-a806-4a778139f8da
+
+	measure 'Total Outstanding Balance' = SUM(fact_patient_visits[Outstanding_Balance])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 80629c5f-0e9d-4842-91c7-cca9ce24aa1f
+
+	measure 'Average Patient Satisfaction' = AVERAGE(fact_patient_visits[PatientSatisfactionScore])
+		formatString: #,0.0
+		lineageTag: 8adc196c-a0e6-4ba8-9e3c-741e5969c776
+
+	measure 'Total Patient Visits' = COUNTROWS(fact_patient_visits)
+		formatString: #,0
+		lineageTag: 3d397e94-1dcc-417f-9030-998b1b053511
+
+	measure 'Collection Rate' = DIVIDE(SUM(fact_patient_visits[PaidAmount]), SUM(fact_patient_visits[ChargAmount]))
+		formatString: 0.0%
+		lineageTag: 302da29f-274b-4f6f-bcb8-3f597303226e
+
+	measure 'Average Revenue per Visit' = DIVIDE([Total Revenue], [Total Patient Visits])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0b78a17f-860a-46e6-8d34-84cd89fe092e
+
+	measure 'Providers with Missing Licenses' = COUNTROWS(FILTER(dim_providers, dim_providers[Missing_License] = "YES"))
+		formatString: #,0
+		lineageTag: 26b18990-ac96-4dc8-8f82-54cb293c8883
+
+	measure 'Patient Satisfaction Rating' =
+			SWITCH(
+				TRUE(),
+				[Average Patient Satisfaction] >= 4.5, "⭐⭐⭐⭐⭐ Excellent",
+				[Average Patient Satisfaction] >= 4.0, "⭐⭐⭐⭐ Good",
+				[Average Patient Satisfaction] >= 3.5, "⭐⭐⭐ Average",
+				[Average Patient Satisfaction] >= 3.0, "⭐⭐ Below Average",
+				"⭐ Poor"
+			)
+		lineageTag: ee449761-9d3c-427e-95ad-24a3f9eb0cd0
+
+	measure 'Paid Visits' = COUNTROWS(FILTER(fact_patient_visits, fact_patient_visits[Payment_Status] = "Paid"))
+		formatString: #,0
+		lineageTag: bcd2193a-9f42-4026-a9e1-aaa7346f0eac
+
+	measure 'Unpaid Visits' = COUNTROWS(FILTER(fact_patient_visits, fact_patient_visits[Payment_Status] = "Unpaid"))
+		formatString: #,0
+		lineageTag: 18ef8631-e272-42e5-9528-80f75fcb5ffa
+
+	measure 'Partial Payment Visits' = COUNTROWS(FILTER(fact_patient_visits, fact_patient_visits[Payment_Status] = "Partial"))
+		formatString: #,0
+		lineageTag: de5d9341-5c80-48f0-941d-bccc957e15f1
+
+	partition 'Healthcare Measures' = calculated
+		mode: import
+		source = ROW("Measure", "Healthcare Measures")
+		source = ""
+
